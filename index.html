@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F524B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>EcoStar Property Services | Cleaning & Apartment Care</title>
+  <style>
+    :root {
+      --teal: #0F524B;
+      --teal-dark: #0A3B36;
+      --teal-light: #E8F2F1;
+      --gold: #C78B28;
+      --gold-light: #FDF6EA;
+      --charcoal: #2B3035;
+      --muted: #5F6770;
+      --bg: #F5F7F8;
+      --white: #FFFFFF;
+      --border: #E2E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* Header / Brand Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      padding: 28px 20px 32px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(15, 82, 75, 0.18);
+      text-align: center;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--white);
+      padding: 14px 24px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--charcoal);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    .hero h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Section Titles */
+    .section {
+      padding: 22px 16px 6px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--teal);
+    }
+
+    .section-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Accordion Service Cards */
+    .service-card {
+      background: var(--white);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .service-card.open {
+      border-color: var(--teal);
+    }
+
+    .service-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--teal-light);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-box.gold {
+      background: var(--gold-light);
+      color: var(--gold);
+    }
+
+    .service-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--charcoal);
+      display: block;
+    }
+
+    .service-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .chevron {
+      color: var(--muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .service-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--teal);
+    }
+
+    .service-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      background: #FCFDFD;
+    }
+
+    .service-card.open .service-body {
+      display: block;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .service-list li {
+      font-size: 13px;
+      color: var(--charcoal);
+      padding: 6px 0 6px 20px;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: "★";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .card-cta {
+      margin-top: 12px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Quick Quote Box */
+    .quote-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .quote-box h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .quote-box p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.selected {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .input-field {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 16px 24px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .call-btn { background: var(--teal); }
+    .sms-btn { background: var(--gold); }
+    .mail-btn { background: var(--charcoal); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="logo-wrap">
+        <!-- Custom Geometric EcoStar Emblem -->
+        <svg width="54" height="46" viewBox="0 0 100 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 78V34L32 25V78H18Z" fill="#0F524B"/>
+          <path d="M36 78V16L54 4V78H36Z" fill="#0F524B"/>
+          <path d="M58 78V22L70 30V78H58Z" fill="#C78B28"/>
+          <path d="M74 44L78.8 55.6L91.3 56.6L81.8 64.7L84.7 76.9L74 70.3L63.3 76.9L66.2 64.7L56.7 56.6L69.2 55.6L74 44Z" fill="#FFFFFF" stroke="#C78B28" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-name">EcoStar</div>
+        <div class="brand-sub">PROPERTY SERVICES</div>
+      </div>
+
+      <h1>Cleaning &amp; Apartment Care</h1>
+      <p>Reliable move-out cleaning, strata maintenance &amp; interior home repairs across Metro Vancouver.</p>
+
+      <div class="trust-badges">
+        <span class="badge"><span class="dot"></span> Licensed &amp; Insured</span>
+        <span class="badge"><span class="dot"></span> Eco-Friendly Products</span>
+        <span class="badge"><span class="dot"></span> Free Estimates</span>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="section-header">
+        <span class="section-title">Our Services</span>
+        <span class="section-hint">Tap to view details</span>
+      </div>
+
+      <!-- Service 1 -->
+      <div class="service-card open">
+        <button class="service-trigger" onclick="toggleCard(this)">
+          <div class="service-left">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+            <div>
+              <span class="service-title">Move-In / Move-Out Cleaning</span>
+              <span class="service-tagline">Inspection-ready deep apartment &amp; home cleans</span>
+            </div>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Inside &amp; outside of kitchen appliances (oven, fridge, microwave, dishwasher)</li>
+            <li>Cabinets, drawers, closets, baseboards &amp; window tracks</li>
+            <li>Bathroom sanitization, descaling, mirrors &amp; fixtures</li>
+            <li>Eco-friendly, non-toxic products safe for families &amp; pets</li>
+          </ul>
+          <button class="card-cta" onclick="selectService('Move-In / Move-Out Cleaning')">Request Cleaning Quote →</button>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <button class="service-trigger" onclick="toggleCard(this)">
+          <div class="service-left">
+            <div class="icon-box gold">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="6" x2="9" y2="6.01"></line><line x1="15" y1="6" x2="15" y2="6.01"></line><line x1="9" y1="10" x2="9" y2="10.01"></line><line x1="15" y1="10" x2="15" y2="10.01"></line><line x1="9" y1="14" x2="9" y2="14.01"></line><line x1="15" y1="14" x2="15" y2="14.01"></line><path d="M9 22v-4h6v4"></path></svg>
+            </div>
+            <div>
+              <span class="service-title">Strata &amp; Condo Contracts</span>
+              <span class="service-tagline">Scheduled common area care for residential buildings</span>
+            </div>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Lobbies, hallways, stairwells, elevators &amp; glass entry doors</li>
+            <li>Amenity rooms, fitness areas, laundry rooms &amp; mailrooms</li>
+            <li>Flexible weekly, bi-weekly, or custom strata council schedules</li>
+            <li>Consistent, insured service with walkthrough checklists</li>
+          </ul>
+          <button class="card-cta" onclick="selectService('Strata / Condo Contract')">Book Building Walkthrough →</button>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <button class="service-trigger" onclick="toggleCard(this)">
+          <div class="service-left">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path></svg>
+            </div>
+            <div>
+              <span class="service-title">Wall Painting &amp; Wood Flooring</span>
+              <span class="service-tagline">Fresh walls, drywall patching &amp; plank floors</span>
+            </div>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>Full apartment repainting, accent walls &amp; move-out touch-ups</li>
+            <li>Drywall hole patching, nail/anchor removal &amp; sanding</li>
+            <li>Laminate &amp; luxury vinyl plank (LVP) floor installation</li>
+            <li>Baseboard, quarter-round &amp; floor transition strip fitting</li>
+          </ul>
+          <button class="card-cta" onclick="selectService('Painting & Flooring')">Get Painting / Flooring Quote →</button>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card">
+        <button class="service-trigger" onclick="toggleCard(this)">
+          <div class="service-left">
+            <div class="icon-box gold">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+            <div>
+              <span class="service-title">General Handyman Repairs</span>
+              <span class="service-tagline">Mounting, assembly, hardware &amp; interior fixes</span>
+            </div>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="service-body">
+          <ul class="service-list">
+            <li>TV wall mounting, floating shelves, mirrors, blinds &amp; curtain rods</li>
+            <li>Flat-pack furniture assembly (IKEA, Wayfair, desks, bed frames)</li>
+            <li>Door knobs, deadbolts, cabinet handles, hinges &amp; closet tracks</li>
+            <li>Silicone recaulking for bathtubs, sinks &amp; kitchen backsplashes</li>
+          </ul>
+          <button class="card-cta" onclick="selectService('General Handyman Repairs')">Request Handyman Help →</button>
+        </div>
+      </div>
+
+      <!-- Quick Quote Generator -->
+      <section class="section" style="padding: 12px 0 0;" id="quote-section">
+        <div class="quote-box">
+          <h2>Request a Free Quote</h2>
+          <p>Select what you need help with and send us a quick text or email.</p>
+
+          <div class="chip-group" id="chip-group">
+            <button type="button" class="chip" onclick="toggleChip(this)">Move-In / Out Clean</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Strata Contract</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Wall Painting</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Wood Flooring</button>
+            <button type="button" class="chip" onclick="toggleChip(this)">Handyman Fixes</button>
+          </div>
+
+          <input type="text" id="user-location" class="input-field" placeholder="Your City / Neighborhood (e.g., Burnaby, Metrotown)" />
+          <input type="text" id="user-notes" class="input-field" placeholder="Brief details (e.g., 2BR condo move-out next Friday)" />
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="sendQuote('sms')">Send via Text</button>
+            <button type="button" class="btn-secondary" onclick="sendQuote('email')">Send via Email</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>EcoStar Property Services</strong><br />
+      Serving Burnaby &amp; Metro Vancouver, BC<br />
+      Licensed &amp; Insured • Eco-Friendly Cleaning &amp; Care
+    </footer>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <a href="tel:+16045550100" class="action-btn call-btn">Call Now</a>
+        <a href="sms:+16045550100" class="action-btn sms-btn">Text Us</a>
+        <a href="mailto:info@ecostar.ca?subject=Service%20Inquiry%20-%20EcoStar" class="action-btn mail-btn">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // UPDATE YOUR REAL CONTACT DETAILS HERE BEFORE PUBLISHING
+    const BUSINESS_PHONE = "+16045550100";
+    const BUSINESS_EMAIL = "info@ecostar.ca";
+
+    function toggleCard(button) {
+      const card = button.closest('.service-card');
+      card.classList.toggle('open');
+    }
+
+    function toggleChip(chip) {
+      chip.classList.toggle('selected');
+    }
+
+    function selectService(serviceName) {
+      const chips = document.querySelectorAll('.chip');
+      chips.forEach(c => {
+        if (serviceName.toLowerCase().includes(c.textContent.toLowerCase().split(' ')[0])) {
+          c.classList.add('selected');
+        }
+      });
+      document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendQuote(method) {
+      const selected = Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent);
+      const location = document.getElementById('user-location').value.trim();
+      const notes = document.getElementById('user-notes').value.trim();
+
+      const servicesText = selected.length ? selected.join(', ') : 'General Property Services';
+      const locText = location ? `\nLocation: ${location}` : '';
+      const notesText = notes ? `\nDetails: ${notes}` : '';
+
+      const message = `Hi EcoStar! I'd like a free quote for:\nServices: ${servicesText}${locText}${notesText}`;
+
+      if (method === 'sms') {
+        window.location.href = `sms:${BUSINESS_PHONE}?body=${encodeURIComponent(message)}`;
+      } else {
+        window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent('Quote Request - ' + servicesText)}&body=${encodeURIComponent(message)}`;
+      }
+    }
+  </script>
+</body>
+</html>
